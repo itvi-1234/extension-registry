@@ -11,6 +11,10 @@ on:
   repository_dispatch:
     types:
       - extensions-updated
+  # Once a day, so packages published to PyPI, npm or Maven Central since the
+  # last build stop showing as not published. Publishing sends no event.
+  schedule:
+    - cron: "17 3 * * *"
   workflow_dispatch:
 
 permissions:
